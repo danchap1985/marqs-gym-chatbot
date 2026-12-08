@@ -60,9 +60,6 @@ ASSETS_DIR = Path(__file__).resolve().parent / "marqs_assets"
 IMAGEN_MENU = "bienvenida_2027.jpg"  # Cambia aquí la imagen inicial si quieres probar otra
 MENSAJE_BIENVENIDA = """✨ ¡Te ayudamos a cumplir tu propósito este 2027! ✨
 En nuestro gimnasio no solo entrenas, también disfrutas de una experiencia completa:
-• Clases Zumba, Strong, Movility para mejorar tu flexibilidad y reducir el estrés.
-• Entrenamientos funcionales, Box, Kick boxing, Taekwondo para chicos y grandes.
-• Step, Abdomen y Pole dance para quemar calorías de forma divertida.
 • Tenemos programas personalizados con nuestros instructores y rutinas adaptadas a tus objetivos.
 • Contamos con regaderas y lockers.
 💳 Además tenemos promociones especiales:
@@ -71,8 +68,7 @@ En pagos trimestral, semestral y anual en tu membresía del gimnasio a 3, 6 y 12
 👉 Es momento de invertir en tu salud y transformar tu energía.
 ¡Ven y vive la experiencia fitness completa en MARQ'S GYM
 📲 WhatsApp del bot: +52 56 4869 1745
-https://wa.me/5215648691745
-#GymLife #EntrenaConNosotros #BienestarTotal #MesesSinIntereses #marqsgymsports #ElRosario #Azcapotzalco #ElRosario"""
+https://wa.me/5215648691745"""
 MEDIA_IDS = {}  # cache en memoria de IDs de imágenes subidas a Meta
 
 ADMIN_NUMBERS = {
