@@ -63,46 +63,120 @@ ADMIN_NUMBERS = {
     n.strip() for n in os.environ.get("ADMIN_NUMBERS", "").split(",") if n.strip()
 }  # Números autorizados para la futura versión admin, solo por variable de entorno (nunca en el código público).
 
-# Horario DEMO transcrito de la imagen compartida.
-# Como el gimnasio indica que los horarios pueden cambiar, el bot debe
-# aclarar que se trata del horario de referencia y confirmar cambios en recepción.
-# Formato: día, hora inicial, hora final, nombre de clase.
+# Horarios reales compartidos por el gym el 2026-12-08, transcritos tal
+# cual de la hoja impresa. Las clases tachadas en la hoja no se cargan.
+# Formato: día, hora inicial, hora final, nombre de clase e instructor.
+GYM_HOURS = "lunes a viernes de 06:00 a 22:00 hrs y sábados de 06:00 a 14:00 hrs"
+GYM_INFO_PHONE = "55-29-14-41-02"
 CLASS_SCHEDULE = [
-    ("lunes", "08:30", "10:30", "Box"),
-    ("martes", "08:30", "10:30", "Box"),
-    ("miercoles", "08:30", "10:30", "Box"),
-    ("jueves", "08:30", "10:30", "Box"),
-    ("viernes", "08:30", "10:30", "Box"),
+    ("lunes", "08:30", "10:30", "Box (Roberto)"),
+    ("martes", "08:30", "10:30", "Box (Roberto)"),
+    ("miercoles", "08:30", "10:30", "Box (Roberto)"),
+    ("jueves", "08:30", "10:30", "Box (Roberto)"),
+    ("viernes", "08:30", "10:30", "Box (Roberto)"),
 
-    ("miercoles", "09:30", "11:30", "Kickboxing"),
-    ("viernes", "09:30", "11:30", "Kickboxing"),
-    ("jueves", "10:00", "11:30", "Pole Dance"),
-    ("sabado", "09:00", "10:30", "Pole Dance"),
-    ("sabado", "13:00", "14:00", "Taekwondo"),
+    ("miercoles", "09:30", "11:30", "Kick Boxing (Trini)"),
+    ("viernes", "09:30", "11:30", "Kick Boxing (Trini)"),
+    ("jueves", "10:00", "11:30", "Pole Dance (Ma. Luisa)"),
+    ("sabado", "09:00", "10:30", "Pole Dance (Ma. Luisa)"),
 
-    ("lunes", "17:00", "18:00", "P Dance Kids"),
+    ("lunes", "17:00", "18:00", "Pole Dance Kids (Ma. Luisa)"),
+    ("lunes", "17:00", "18:00", "Yoga (Adriana)"),
+    ("miercoles", "17:00", "18:00", "Yoga (Adriana)"),
+    ("viernes", "17:00", "18:00", "Tabatas (Lupita)"),
 
-    ("lunes", "18:00", "19:00", "GAP/Box"),
-    ("martes", "18:00", "19:00", "Aerobox/Box"),
-    ("miercoles", "18:00", "19:00", "Movility/Box"),
-    ("jueves", "18:00", "19:00", "RYABD/Box"),
-    ("viernes", "18:00", "19:00", "Strong/Box"),
+    ("lunes", "18:00", "19:00", "G.A.P. (Lupita)"),
+    ("martes", "18:00", "19:00", "Aerobox (Lupita)"),
+    ("lunes", "18:00", "19:00", "Box (Roberto)"),
+    ("martes", "18:00", "19:00", "Box (Roberto)"),
+    ("miercoles", "18:00", "19:00", "Box (Roberto)"),
+    ("jueves", "18:00", "19:00", "Box (Roberto)"),
+    ("viernes", "18:00", "19:00", "Box (Roberto)"),
 
-    ("lunes", "19:00", "20:00", "Zumba/Box"),
-    ("martes", "19:00", "20:00", "Tabata/Box"),
-    ("miercoles", "19:00", "20:00", "Strong/Box"),
-    ("jueves", "19:00", "20:00", "Step/Box"),
-    ("viernes", "19:00", "20:00", "Box"),
+    ("lunes", "19:00", "20:00", "Box (Roberto)"),
+    ("martes", "19:00", "20:00", "Box (Roberto)"),
+    ("miercoles", "19:00", "20:00", "Box (Roberto)"),
+    ("jueves", "19:00", "20:00", "Box (Roberto)"),
+    ("viernes", "19:00", "20:00", "Box (Roberto)"),
 
-    ("lunes", "20:00", "21:30", "Pole Dance"),
-    ("martes", "20:00", "21:30", "Taekwondo y Pole Dance"),
-    ("miercoles", "20:00", "21:30", "Pole Dance"),
-    ("jueves", "20:00", "21:30", "Taekwondo y Pole Dance"),
-    ("viernes", "20:00", "21:30", "Taekwondo"),
+    ("lunes", "20:00", "21:00", "Kick Boxing (Enrique)"),
+    ("martes", "20:00", "21:00", "Taekwondo (Daniela/Cecilia)"),
+    ("miercoles", "20:00", "21:00", "Kick Boxing (Enrique)"),
+    ("jueves", "20:00", "21:00", "Taekwondo (Daniela/Cecilia)"),
+    ("viernes", "20:00", "21:00", "Taekwondo (Daniela/Cecilia)"),
 
-    ("lunes", "20:00", "22:00", "Kickboxing"),
-    ("miercoles", "20:00", "22:00", "Kickboxing"),
+    ("lunes", "20:00", "21:30", "Pole Dance (Leslie)"),
+    ("martes", "20:00", "21:30", "Pole Dance (Ma. Luisa)"),
+    ("miercoles", "20:00", "21:30", "Pole Dance (Leslie)"),
+    ("jueves", "20:00", "21:30", "Pole Dance (Ma. Luisa)"),
+
+    ("lunes", "21:00", "22:00", "Kick Boxing (Enrique)"),
+    ("miercoles", "21:00", "22:00", "Kick Boxing (Enrique)"),
 ]
+
+# Precios reales compartidos por el gym el 2026-12-08. Ya no hay una
+# sección separada de membresías: el precio se muestra dentro de cada
+# actividad. El paquete tachado de la hoja no se carga y Cross Training
+# aparece como próximamente, sin precios.
+ACTIVIDADES_INFO = {
+    "act_gym": {
+        "nombre": "Gym",
+        "precio": "Visita: $60.00\nMensualidad: $449.00",
+        "imagen": None,
+    },
+    "act_gym_aerobicas": {
+        "nombre": "Gym + Clases Aeróbicas",
+        "precio": "12 clases\nClase o visita: $50.00\nMensualidad: $750.00",
+        "imagen": None,
+    },
+    "act_zumba_aerobox": {
+        "nombre": "Zumba o Aerobox",
+        "precio": "12 clases, 3 por semana\nClase o visita: $50.00\nMensualidad: $450.00",
+        "imagen": None,
+    },
+    "act_box": {
+        "nombre": "Box",
+        "precio": "Clase o visita: $60.00\nPago por semana: $220.00\nMensualidad: $650.00",
+        "imagen": "demo_actividad_box.jpg",
+    },
+    "act_kickboxing": {
+        "nombre": "Kick Boxing",
+        "precio": "Clase o visita: $70.00\nMensualidad: $600.00",
+        "imagen": "demo_actividad_kickboxing.jpg",
+    },
+    "act_pole": {
+        "nombre": "Pole Dance",
+        "precio": "Clase o visita: $150.00\nMensualidad: $800.00\nSábados: clase o visita $150.00, mensualidad $500.00",
+        "imagen": "demo_actividad_pole.jpg",
+    },
+    "act_taekwondo": {
+        "nombre": "Taekwondo",
+        "precio": "Clase o visita: $40.00\nMensualidad: $350.00",
+        "imagen": "demo_actividad_taekwondo.jpg",
+    },
+    "act_yoga": {
+        "nombre": "Yoga",
+        "precio": "Clase o visita: $120.00\nMensualidad: $800.00",
+        "imagen": "demo_actividad_yoga.jpg",
+    },
+    "act_pole_kids": {
+        "nombre": "Pole Dance Kids",
+        "precio": "Precio por confirmar en recepción.",
+        "imagen": None,
+    },
+    "act_cross": {
+        "nombre": "Cross Training",
+        "precio": "Próximamente.",
+        "imagen": None,
+    },
+    "act_funcional": {
+        "nombre": "Entrenamiento funcional",
+        "precio": "Precio por confirmar en recepción.",
+        "imagen": "demo_actividad_funcional.jpg",
+    },
+}
+ACTIVIDAD_IDS = {item_id: info["nombre"] for item_id, info in ACTIVIDADES_INFO.items()}
+ACTIVIDAD_POR_NOMBRE = {info["nombre"]: info for info in ACTIVIDADES_INFO.values()}
 
 DAY_LABELS = {
     "lunes": "Lunes",
@@ -227,16 +301,23 @@ def _mensaje_ya_procesado(mensaje_id):
     return False
 
 
+def texto_precio_actividad(nombre):
+    """Precio real de una actividad, para mostrarlo dentro de la actividad."""
+    info = ACTIVIDAD_POR_NOMBRE.get(nombre)
+    if not info:
+        return "Precio por confirmar en recepción."
+    return info["precio"]
+
+
 def menu_principal():
     return (
         f"💚 *{GYM_NAME}*\n\n"
         "¡Entrena con energía, aprende la técnica y alcanza tus objetivos! 💪\n\n"
         "¿Qué te gustaría consultar?\n\n"
-        "1️⃣ *Clases y horarios*\n"
-        "2️⃣ *Membresías y precios*\n"
-        "3️⃣ *Ver promociones* 🎉\n"
-        "4️⃣ *Ubicación* 📍\n"
-        "5️⃣ *Ayúdame a elegir una clase*\n\n"
+        "1️⃣ *Actividades, precios y horarios*\n"
+        "2️⃣ *Ver promociones* 🎉\n"
+        "3️⃣ *Ubicación* 📍\n"
+        "4️⃣ *Ayúdame a elegir una clase*\n\n"
         "Escribe el número o cuéntame qué necesitas."
     )
 
@@ -246,15 +327,14 @@ def menu_seguimiento():
         "¿Qué te gustaría hacer ahora? 😊\n"
         "1️⃣ Ver otro día de clases\n"
         "2️⃣ Preguntar por una actividad\n"
-        "3️⃣ Consultar precios e inscripción\n"
-        "4️⃣ Ver ubicación\n"
-        "5️⃣ Volver al menú principal\n\n"
+        "3️⃣ Ver ubicación\n"
+        "4️⃣ Volver al menú principal\n\n"
         "Puedes escribir tu pregunta directamente."
     )
 
 
 def horario_completo():
-    lines = ["📅 *Horario semanal de clases — DEMO*"]
+    lines = ["📅 *Horario semanal de clases*"]
     for day in DAY_LABELS:
         items = sorted(
             [row for row in CLASS_SCHEDULE if row[0] == day],
@@ -265,8 +345,8 @@ def horario_completo():
             for _, start, end, name in items:
                 lines.append(f"• {start}–{end}: {name}")
     lines.append(
-        "\n⚠️ Este es un horario de referencia transcrito de la imagen compartida; "
-        "puede contener cambios. Confirma el horario vigente con recepción antes de asistir.\n\n"
+        f"\n🕕 Horario del gym: {GYM_HOURS}.\n"
+        "⚠️ Los horarios pueden cambiar; confirma el vigente con recepción antes de asistir.\n\n"
         + menu_seguimiento()
     )
     return "\n".join(lines)
@@ -279,14 +359,14 @@ def horario_dia(day):
     )
     if not items:
         return (
-            f"📅 No tengo clases registradas para {DAY_LABELS.get(day, day)} en este horario de referencia.\n"
+            f"📅 No tengo clases registradas para {DAY_LABELS.get(day, day)} en el horario del gym.\n"
             "Los horarios pueden cambiar; confirma con recepción.\n\n" + menu_seguimiento()
         )
-    lines = [f"📅 *Clases del {DAY_LABELS[day]} — DEMO*"]
+    lines = [f"📅 *Clases del {DAY_LABELS[day]}*"]
     for _, start, end, name in items:
         lines.append(f"• {start}–{end}: {name}")
     lines.append(
-        "\n⚠️ Horario de referencia; puede cambiar. Confirma con recepción antes de asistir.\n\n"
+        "\n⚠️ Los horarios pueden cambiar; confirma el vigente con recepción antes de asistir.\n\n"
         + menu_seguimiento()
     )
     return "\n".join(lines)
@@ -309,35 +389,63 @@ def parece_pregunta_clases(texto):
     terminos = (
         "clase", "clases", "horario", "horarios", "actividad", "actividades",
         "entrenar", "entrenamiento", "que hay", "que tienen", "que puedo hacer",
-        "hay box", "hay pole", "hay zumba", "kickboxing", "pole dance", "taekwondo",
-        "zumba", "tabata", "aerobox", "strong", "p dance", "movility", "step", "gap", "box"
+        "hay box", "hay pole", "hay zumba", "kickboxing", "kick boxing", "pole dance", "taekwondo",
+        "zumba", "tabata", "tabatas", "aerobox", "gap", "g a p", "yoga", "cross training",
+        "clases aerobicas", "gym", "box"
     )
     return any(term in texto for term in terminos)
 
 
 
 def detectar_actividad(texto):
-    """Detecta actividades mencionadas por el usuario; devuelve términos de búsqueda."""
+    """Detecta la actividad mencionada y devuelve su nombre del catálogo."""
     aliases = {
-        "kickboxing": ("kickboxing",),
-        "pole dance": ("pole dance", "pole"),
-        "taekwondo": ("taekwondo", "tae kwon do"),
-        "zumba": ("zumba",),
-        "tabata": ("tabata",),
-        "aerobox": ("aerobox", "aero box"),
-        "box": ("box", "boxeo"),
-        "strong": ("strong",),
-        "step": ("step",),
-        "gap": ("gap",),
-        "movility": ("movility", "movilidad"),
-        "p dance kids": ("p dance kids", "pole kids", "baile kids"),
+        "Pole Dance Kids": ("pole dance kids", "pole kids", "p dance kids", "baile kids"),
+        "Gym + Clases Aeróbicas": ("gym clases aerobicas", "gym + clases aerobicas", "clases aerobicas"),
+        "Zumba o Aerobox": ("zumba o aerobox", "zumba", "aerobox", "aero box"),
+        "Kick Boxing": ("kick boxing", "kickboxing"),
+        "Pole Dance": ("pole dance", "pole"),
+        "Cross Training": ("cross training", "cross"),
+        "Entrenamiento funcional": ("entrenamiento funcional", "funcional"),
+        "Taekwondo": ("taekwondo", "tae kwon do"),
+        "Yoga": ("yoga",),
+        "G.A.P.": ("g a p", "gap"),
+        "Tabatas": ("tabatas", "tabata"),
+        "Box": ("boxeo",),
+        "Gym": ("gym", "gimnasio"),
         "baile": ("baile", "bailar", "danza"),
     }
-    # Prioriza nombres compuestos para que "pole dance" no se tome como otra cosa.
-    for actividad in ("pole dance", "p dance kids", "kickboxing", "taekwondo", "aerobox", "movility", "zumba", "tabata", "strong", "step", "gap", "box", "baile"):
-        if any(alias in texto for alias in aliases[actividad]):
+    # Prioriza nombres compuestos para que "pole dance kids" no se tome
+    # como Pole Dance y "aerobox" no se tome como Box.
+    for actividad in ("Pole Dance Kids", "Gym + Clases Aeróbicas", "Zumba o Aerobox",
+                      "Kick Boxing", "Pole Dance", "Cross Training",
+                      "Entrenamiento funcional", "Taekwondo", "Yoga",
+                      "G.A.P.", "Tabatas", "Box", "Gym", "baile"):
+        if any(re.search(rf"\b{re.escape(alias)}\b", texto) for alias in aliases[actividad]):
             return actividad
+    if re.search(r"\bbox\b", texto):
+        return "Box"
     return None
+
+
+def _coincide_actividad(nombre_clase, actividad):
+    """True si una clase del horario pertenece a la actividad elegida."""
+    clase = normalizar_texto(nombre_clase)
+    if actividad == "Box":
+        return clase.startswith("box ")
+    if actividad == "Kick Boxing":
+        return clase.startswith("kick boxing")
+    if actividad == "Pole Dance":
+        return clase.startswith("pole dance") and "kids" not in clase
+    if actividad == "Pole Dance Kids":
+        return clase.startswith("pole dance kids")
+    if actividad == "Gym + Clases Aeróbicas":
+        return clase.startswith(("g a p", "aerobox", "tabatas"))
+    if actividad == "Zumba o Aerobox":
+        return clase.startswith(("zumba", "aerobox"))
+    if actividad in {"G.A.P.", "Tabatas"}:
+        return clase.startswith(normalizar_texto(actividad))
+    return clase.startswith(normalizar_texto(actividad))
 
 
 def filtrar_por_hora(items, texto):
@@ -376,51 +484,53 @@ def filtrar_por_hora(items, texto):
 def respuesta_busqueda_clases(texto, day=None):
     """Consulta por actividad, día y/o hora sin exigir una frase exacta."""
     actividad = detectar_actividad(texto)
+    if actividad == "Gym":
+        return (f"🏋️ *Gym*\n💰 {texto_precio_actividad('Gym')}\n"
+                f"🕕 Horario del gym: {GYM_HOURS}.\n\n" + menu_seguimiento())
+    if actividad == "Cross Training":
+        return ("🏋️ *Cross Training*\nPróximamente.\n\n" + menu_seguimiento())
+
     items = [r for r in CLASS_SCHEDULE if not day or r[0] == day]
     if actividad:
         if actividad == "baile":
-            items = [r for r in items if any(x in normalizar_texto(r[3]) for x in ("zumba", "pole dance", "p dance"))]
-        elif actividad == "box":
-            items = [r for r in items if "box" in normalizar_texto(r[3]) or "kickboxing" in normalizar_texto(r[3])]
-        elif actividad == "p dance kids":
-            items = [r for r in items if "p dance kids" in normalizar_texto(r[3])]
+            items = [r for r in items if any(x in normalizar_texto(r[3]) for x in ("zumba", "pole dance", "aerobox", "tabatas", "g a p"))]
         else:
-            items = [r for r in items if actividad in normalizar_texto(r[3])]
+            items = [r for r in items if _coincide_actividad(r[3], actividad)]
 
     items, filtro_hora = filtrar_por_hora(items, texto)
     if not items:
-        foco = actividad.title() if actividad else "clases"
+        foco = actividad or "clases"
         dia_txt = f" del {DAY_LABELS[day]}" if day else ""
         hora_txt = f" {filtro_hora}" if filtro_hora else " en ese horario"
-        return (f"No encuentro {foco}{dia_txt}{hora_txt} en el horario de referencia que tengo. 🙏\n"
+        return (f"No encuentro {foco}{dia_txt}{hora_txt} en el horario del gym. 🙏\n"
                 "Podemos revisar otro día u horario, o confirmar con recepción.\n\n" + menu_seguimiento())
 
     titulo = "🔎 *Opciones encontradas"
     if actividad:
-        titulo += f" de {actividad.title()}"
+        titulo += f" de {actividad}"
     if day:
         titulo += f" del {DAY_LABELS[day]}"
     if filtro_hora:
         titulo += f" {filtro_hora}"
-    lines = [titulo + " — DEMO*" ]
+    lines = [titulo + "*"]
+    if actividad in ACTIVIDAD_POR_NOMBRE:
+        lines.append(f"💰 {texto_precio_actividad(actividad)}")
     for d, start, end, name in sorted(items, key=lambda r: (DAY_ORDER.get(r[0], 99), r[1], r[3])):
         etiqueta_dia = f"{DAY_LABELS[d]} " if not day else ""
         lines.append(f"• {etiqueta_dia}{start}–{end}: {name}")
-    lines.append("\n⚠️ Horario de referencia; puede cambiar. Confirma con recepción antes de asistir.\n\n" + menu_seguimiento())
+    lines.append("\n⚠️ Los horarios pueden cambiar; confirma el vigente con recepción antes de asistir.\n\n" + menu_seguimiento())
     return "\n".join(lines)
 
 def respuesta_promociones():
     ESTADO = "promociones"
     return (
         "🎉 *¡Promociones de MARQ'S GYM & SPORTS!*\n\n"
-        "Te comparto las promociones de referencia que tenemos disponibles. "
         "Confirma vigencia, requisitos y disponibilidad directamente en recepción.\n\n"
-        "1️⃣ Planes de membresía\n"
-        "2️⃣ Promoción para estudiantes\n"
-        "3️⃣ Renueva y comparte\n"
-        "4️⃣ Promoción de yoga\n"
-        "5️⃣ Ver todas las promociones\n"
-        "6️⃣ Volver al menú\n\n"
+        "1️⃣ Promoción para estudiantes\n"
+        "2️⃣ Renueva y comparte\n"
+        "3️⃣ Promoción de yoga\n"
+        "4️⃣ Ver todas las promociones\n"
+        "5️⃣ Volver al menú\n\n"
         "Escribe el número de la promoción que quieres ver."
     )
 
@@ -429,23 +539,23 @@ def responder(mensaje, remitente=""):
     estado = ESTADOS_CONVERSACION.get(remitente, "inicio")
 
     # Menú de promociones: las palabras van a promos en cualquier estado,
-    # pero el número 3 solo es "promociones" en el menú principal (inicio/menu).
-    # En seguimiento, 3 = precios; en promociones, 3 = ver la 3a promo.
+    # pero el número 2 solo es "promociones" en el menú principal (inicio/menu).
+    # En seguimiento, 2 = actividad; en promociones, 2 = ver la 2a promo.
     if texto in {"promociones", "ver promociones", "promo", "promos", "ofertas"} and estado in {"inicio", "menu", "seguimiento", "promociones"}:
         ESTADOS_CONVERSACION[remitente] = "promociones"
         return respuesta_promociones()
-    if texto == "3" and estado in {"inicio", "menu"}:
+    if texto == "2" and estado in {"inicio", "menu"}:
         ESTADOS_CONVERSACION[remitente] = "promociones"
         return respuesta_promociones()
 
-    if estado == "promociones" and texto in {"1", "2", "3", "4", "5"}:
+    if estado == "promociones" and texto in {"1", "2", "3", "4"}:
         ESTADOS_CONVERSACION[remitente] = "promociones"
-        claves = {"1": "promo_membresias.jpg", "2": "promo_estudiantes.jpg", "3": "promo_renueva_comparte.jpg", "4": "promo_yoga.jpg"}
-        if texto == "5":
+        claves = {"1": "promo_estudiantes.jpg", "2": "promo_renueva_comparte.jpg", "3": "promo_yoga.jpg"}
+        if texto == "4":
             return "PROMO_TODAS"
         return "PROMO_IMAGEN:" + claves[texto]
 
-    if estado == "promociones" and texto in {"6", "menu", "inicio", "volver"}:
+    if estado == "promociones" and texto in {"5", "menu", "inicio", "volver"}:
         ESTADOS_CONVERSACION[remitente] = "menu"
         return menu_principal()
 
@@ -459,23 +569,19 @@ def responder(mensaje, remitente=""):
         return menu_principal()
 
     # Las opciones numéricas dependen del menú que el cliente está viendo.
-    # En frío ("inicio") valen las del menú principal: 2 precios, 4 ubicación,
-    # 5 ayúdame a elegir. El 5 en seguimiento vuelve al menú principal.
-    if estado in {"menu", "inicio"} and texto in {"2", "4", "5"}:
-        if texto == "2":
-            texto = "precios"
-        elif texto == "4":
+    # Menú principal: 2 promociones, 3 ubicación, 4 ayúdame a elegir.
+    # Seguimiento: 2 actividad, 3 ubicación, 4 menú principal.
+    if estado in {"menu", "inicio"} and texto in {"3", "4"}:
+        if texto == "3":
             texto = "ubicacion"
-        elif texto == "5":
+        elif texto == "4":
             texto = "ayudame a elegir"
-    elif estado == "seguimiento" and texto in {"2", "3", "4", "5"}:
+    elif estado == "seguimiento" and texto in {"2", "3", "4"}:
         if texto == "2":
             texto = "preguntar por una actividad"
         elif texto == "3":
-            texto = "precios"
-        elif texto == "4":
             texto = "ubicacion"
-        elif texto == "5":
+        elif texto == "4":
             ESTADOS_CONVERSACION[remitente] = "menu"
             return menu_principal()
 
@@ -494,6 +600,20 @@ def responder(mensaje, remitente=""):
     day = detectar_dia(texto)
     actividad = detectar_actividad(texto)
     menciona_hora = any(x in texto for x in ("manana", "tarde", "noche", "despues de las", "a las", "tipo")) or bool(re.search(r"\b\d{1,2}:\d{2}\b", texto))
+
+    # Ya no hay sección de membresías: si preguntan precio de una actividad,
+    # se responde directo en esa actividad; si no dicen cuál, se les pide elegir.
+    _pide_precio = texto in {"mensualidad", "mensualidades", "pagos", "precio", "precios", "tarifas", "costos", "inscripcion", "inscripciones"} or any(
+        phrase in texto for phrase in ("cuanto cuesta", "cuanto cobran", "precio de", "costo de", "formas de pago", "como me inscribo", "quiero inscribirme", "cuanto es la mensualidad", "cuanto cuesta entrenar")
+    )
+    if _pide_precio:
+        ESTADOS_CONVERSACION[remitente] = "seguimiento"
+        if actividad in ACTIVIDAD_POR_NOMBRE:
+            return f"💰 *{actividad}*\n{texto_precio_actividad(actividad)}\n\n" + menu_seguimiento()
+        if actividad in {"G.A.P.", "Tabatas"}:
+            return (f"💰 *{actividad}* forma parte de las clases aeróbicas.\n"
+                    f"Gym + Clases Aeróbicas: {texto_precio_actividad('Gym + Clases Aeróbicas')}\n\n" + menu_seguimiento())
+        return "ELEGIR_ACTIVIDAD_PRECIO"
 
     # Búsqueda más específica primero: actividad + día y/o hora.
     if actividad and (day or menciona_hora):
@@ -527,7 +647,7 @@ def responder(mensaje, remitente=""):
             + menu_seguimiento()
         )
 
-    if texto in {"2", "direccion", "ubicacion", "mapa", "como llego", "donde estan", "donde queda", "donde se ubican"} or any(
+    if texto in {"direccion", "ubicacion", "mapa", "como llego", "donde estan", "donde queda", "donde se ubican"} or any(
         phrase in texto for phrase in ("direccion del gimnasio", "ubicacion del gimnasio", "como llego al gimnasio", "donde esta el gimnasio", "donde queda el gym", "comparteme la ubicacion")
     ):
         ESTADOS_CONVERSACION[remitente] = "seguimiento"
@@ -535,26 +655,12 @@ def responder(mensaje, remitente=""):
         # nativo de WhatsApp (enviar_ubicacion) + lista de seguimiento.
         return "UBICACION_PIN"
 
-    if texto in {"3", "mensualidad", "mensualidades", "pagos", "4", "precio", "precios", "tarifas", "costos", "inscripcion", "inscripciones"} or any(
-        phrase in texto for phrase in ("cuanto cuesta", "cuanto cobran", "precio de la mensualidad", "costo de inscripcion", "formas de pago", "como me inscribo", "quiero inscribirme", "cuanto es la mensualidad", "cuanto cuesta entrenar")
-    ):
-        ESTADOS_CONVERSACION[remitente] = "seguimiento"
-        return (
-            "💚 ¡Con gusto te orientamos! Para no darte un precio desactualizado, "
-            "las tarifas y condiciones de inscripción deben confirmarse con recepción.\n\n"
-            "¿Quieres consultar algo más?\n"
-            "1️⃣ Ver clases y horarios\n"
-            "2️⃣ Ver ubicación\n"
-            "3️⃣ Volver al menú principal\n\n"
-            "Escribe *menu* para ver todas las opciones."
-        )
-
     if texto == "preguntar por una actividad":
         ESTADOS_CONVERSACION[remitente] = "orientacion"
         return (
             "¿Qué actividad te interesa? 🥊\n"
-            "Puedes escribir Box, Kickboxing, Zumba, Pole Dance, Taekwondo u otra clase.\n\n"
-            "Si me dices el día, también te muestro el horario de referencia."
+            "Puedes escribir Gym, Box, Kick Boxing, Zumba, Aerobox, Pole Dance, Taekwondo, Yoga u otra clase.\n\n"
+            "Al elegirla te muestro su precio y, si me dices el día, también su horario."
         )
 
     # Orientación guiada sin afirmar recomendaciones médicas ni inventar detalles.
@@ -567,7 +673,7 @@ def responder(mensaje, remitente=""):
             "3️⃣ Pole Dance\n"
             "4️⃣ Taekwondo\n"
             "5️⃣ Aún no estoy seguro/a\n\n"
-            "Después podemos revisar los días y horarios de referencia."
+            "Después podemos revisar su precio, días y horarios."
         )
 
     if estado == "orientacion" and texto in {"1", "2", "3", "4", "5"}:
@@ -590,7 +696,7 @@ def responder(mensaje, remitente=""):
 
     if any(term in texto for term in ("gracias", "muchas gracias", "te agradezco")):
         ESTADOS_CONVERSACION[remitente] = "seguimiento"
-        return "¡Con gusto! 💚 ¿Te ayudo con horarios, precios o ubicación? Escribe *menu* para ver las opciones."
+        return "¡Con gusto! 💚 ¿Te ayudo con actividades, horarios o ubicación? Escribe *menu* para ver las opciones."
 
     if any(term in texto for term in ("adios", "hasta luego", "nos vemos", "bye")):
         ESTADOS_CONVERSACION[remitente] = "inicio"
@@ -599,7 +705,7 @@ def responder(mensaje, remitente=""):
     ESTADOS_CONVERSACION[remitente] = "menu"
     return (
         "Soy el asistente de MARQ'S GYM & SPORTS y solo te puedo ayudar con temas del gym: "
-        "clases, horarios, precios, promociones, ubicación y redes sociales. 😊\n\n" + menu_principal()
+        "actividades, horarios, promociones, ubicación y redes sociales. 😊\n\n" + menu_principal()
     )
 
 def enviar_imagen(to, nombre_archivo, caption=""):
@@ -755,8 +861,7 @@ def enviar_menu_principal(to):
              "¡Entrena con energía, aprende la técnica y alcanza tus objetivos! 💪\n\n"
              "¿Qué te gustaría consultar?")
     return enviar_lista(to, texto, "Opciones", [
-        ("menu_actividades", "Actividades"),
-        ("menu_membresias", "Membresías y precios"),
+        ("menu_actividades", "Actividades y precios"),
         ("menu_promos", "Ver promociones"),
         ("menu_ubicacion", "Ubicación"),
         ("menu_info", "Más información"),
@@ -765,7 +870,7 @@ def enviar_menu_principal(to):
 
 def enviar_menu_info(to):
     return enviar_lista(to, "¿Qué información necesitas? 📍", "Opciones", [
-        ("info_precios", "Precios e inscripción"),
+        ("menu_actividades", "Actividades y precios"),
         ("info_ubicacion", "Ubicación"),
         ("info_elegir", "Elegir una clase"),
         ("info_redes", "Redes sociales"),
@@ -778,11 +883,38 @@ def enviar_lista_seguimiento(to):
     return enviar_lista(to, "¿Qué te gustaría consultar ahora? 😊", "Opciones", [
         ("follow_clases", "Clases y horarios"),
         ("follow_actividad", "Preguntar por actividad"),
-        ("follow_precios", "Precios e inscripción"),
         ("follow_ubicacion", "Ubicación"),
         ("follow_redes", "Redes sociales"),
         ("volver_menu", "Menú principal"),
     ], "Más opciones")
+
+
+
+def enviar_lista_actividades(to, pagina=1):
+    """Lista de actividades con su precio al elegirla (máx. 10 filas)."""
+    if pagina == 2:
+        filas = [
+            ("act_cross", "Cross Training", "Próximamente"),
+            ("act_funcional", "Entrenamiento funcional"),
+            ("act_otra_actividad", "Ver actividades"),
+            ("act_menu", "Menú principal"),
+        ]
+        texto = "Más actividades. Elige una para ver su precio y horarios."
+    else:
+        filas = [
+            ("act_gym", "Gym", "Mensualidad $449"),
+            ("act_gym_aerobicas", "Gym + Clases Aeróbicas", "Mensualidad $750"),
+            ("act_zumba_aerobox", "Zumba o Aerobox", "Mensualidad $450"),
+            ("act_box", "Box", "Mensualidad $650"),
+            ("act_kickboxing", "Kick Boxing", "Mensualidad $600"),
+            ("act_pole", "Pole Dance", "Mensualidad $800"),
+            ("act_taekwondo", "Taekwondo", "Mensualidad $350"),
+            ("act_yoga", "Yoga", "Mensualidad $800"),
+            ("act_pole_kids", "Pole Dance Kids"),
+            ("act_mas", "Más actividades"),
+        ]
+        texto = "¿Qué actividad te interesa? Elige una para ver su precio y horarios."
+    return enviar_lista(to, texto, "Elegir actividad", filas, "Actividades")
 
 # =========================================================
 # WEBHOOK META
@@ -831,18 +963,14 @@ def receive_message():
                         ids_a_texto = {
                             "menu_clases": "actividades",
                             "menu_actividades": "actividades",
-                            "act_box": "Box",
-                            "act_kickboxing": "Kickboxing",
-                            "act_yoga": "Yoga",
-                            "act_pole": "Pole Dance",
-                            "act_taekwondo": "Taekwondo",
-                            "act_funcional": "Entrenamiento funcional",
+                            **ACTIVIDAD_IDS,
                             "act_otra": "Otra actividad",
+                            "act_mas": "Más actividades",
                             "act_horarios": "Ver horarios",
                             "act_promocion": "Ver promoción",
                             "act_otra_actividad": "Elegir otra actividad",
                             "menu_membresias": "precios",
-                            "menu_promos": "3",
+                            "menu_promos": "2",
                             "menu_ubicacion": "ubicacion",
                             "menu_elegir": "ayudame a elegir",
                             "menu_info": "mas informacion",
@@ -861,9 +989,9 @@ def receive_message():
                             "day_viernes": "viernes",
                             "day_sabado": "sabado",
                             "day_todos": "todos",
-                            "promo_membresias": "1",
-                            "promo_estudiantes": "2",
-                            "promo_renueva": "3",
+                            "promo_estudiantes": "1",
+                            "promo_renueva": "2",
+                            "promo_yoga": "3",
                             "promo_todas": "4",
                             "promo_volver": "5",
                             "interes_box": "1",
@@ -898,57 +1026,28 @@ def receive_message():
                         enviar_menu_principal(sender)
                         continue
 
-                    # Abrir listas de selección de días, promociones y orientación.
-                    if seleccion_id in {"menu_clases", "menu_actividades"} or texto_norm in {"actividades", "clases y horarios"}:
+                    # Abrir la lista de actividades: ahí mismo va el precio
+                    # de cada actividad, sin sección separada de membresías.
+                    if seleccion_id in {"menu_clases", "menu_actividades", "menu_membresias", "info_precios", "follow_precios"} or texto_norm in {"actividades", "clases y horarios"}:
                         ESTADOS_CONVERSACION[sender] = "seleccion_actividad"
-                        enviar_lista(sender, "¿Qué actividad te interesa? Elige una para consultar horarios o ver su promoción.", "Elegir actividad", [
-                            ("act_box", "Box"),
-                            ("act_kickboxing", "Kickboxing"),
-                            ("act_yoga", "Yoga"),
-                            ("act_pole", "Pole Dance"),
-                            ("act_taekwondo", "Taekwondo"),
-                            ("act_funcional", "Entrenamiento funcional"),
-                            ("act_otra", "Otra actividad"),
-                        ], "Actividades")
+                        enviar_lista_actividades(sender)
                         continue
 
-                    # Al elegir una actividad, enviar inmediatamente su promoción ilustrativa
-                    # y después ofrecer horarios u otra ruta. No se separa la promoción en otro paso.
-                    activity_ids = {
-                        "act_box": "Box",
-                        "act_kickboxing": "Kickboxing",
-                        "act_yoga": "Yoga",
-                        "act_pole": "Pole Dance",
-                        "act_taekwondo": "Taekwondo",
-                        "act_funcional": "Entrenamiento funcional",
-                    }
-                    if seleccion_id in activity_ids:
-                        actividad = activity_ids[seleccion_id]
+                    # Al elegir una actividad se muestra directo su precio
+                    # real y después se ofrecen sus horarios.
+                    if seleccion_id in ACTIVIDAD_IDS:
+                        actividad = ACTIVIDAD_IDS[seleccion_id]
                         ACTIVIDAD_SELECCIONADA[sender] = actividad
                         ESTADOS_CONVERSACION[sender] = "actividad_elegida"
-                        activity_image = {
-                            "Box": "demo_actividad_box.jpg",
-                            "Kickboxing": "demo_actividad_kickboxing.jpg",
-                            "Yoga": "demo_actividad_yoga.jpg",
-                            "Pole Dance": "demo_actividad_pole.jpg",
-                            "Taekwondo": "demo_actividad_taekwondo.jpg",
-                            "Entrenamiento funcional": "demo_actividad_funcional.jpg",
-                        }.get(actividad)
-
+                        info = ACTIVIDADES_INFO[seleccion_id]
+                        activity_image = info.get("imagen")
+                        texto_actividad = f"💚 *{actividad}*\n💰 {info['precio']}"
+                        if actividad == "Gym":
+                            texto_actividad += f"\n🕕 Horario del gym: {GYM_HOURS}."
                         if activity_image and (ASSETS_DIR / activity_image).is_file():
-                            caption = (
-                                f"💚 ¡Te mostramos {actividad} en MARQ'S GYM!\n\n"
-                                f"🔥 *Promoción destacada de la demo*\n"
-                                f"Esta es una imagen ilustrativa para mostrar cómo se verá la promoción. "
-                                f"El precio, la vigencia y las condiciones oficiales están por confirmar."
-                            )
-                            enviar_imagen(sender, activity_image, caption)
+                            enviar_imagen(sender, activity_image, texto_actividad)
                         else:
-                            send_whatsapp_message(
-                                sender,
-                                f"💚 ¡Excelente elección: {actividad}!\n"
-                                "Estamos preparando la imagen de esta actividad; consulta recepción para promociones vigentes."
-                            )
+                            send_whatsapp_message(sender, texto_actividad)
 
                         enviar_lista(
                             sender,
@@ -963,21 +1062,14 @@ def receive_message():
                         )
                         continue
 
-                    if seleccion_id == "act_otra":
-                        enviar_lista(sender, "¿Qué actividad te interesa?", "Elegir actividad", [
-                            ("act_box", "Box"), ("act_kickboxing", "Kickboxing"),
-                            ("act_yoga", "Yoga"), ("act_pole", "Pole Dance"),
-                            ("act_taekwondo", "Taekwondo"), ("act_funcional", "Entrenamiento funcional"),
-                        ], "Actividades")
+                    if seleccion_id == "act_mas":
+                        ESTADOS_CONVERSACION[sender] = "seleccion_actividad"
+                        enviar_lista_actividades(sender, pagina=2)
                         continue
 
-                    if seleccion_id == "act_otra_actividad":
-                        enviar_lista(sender, "Elige otra actividad.", "Elegir actividad", [
-                            ("act_box", "Box"), ("act_kickboxing", "Kickboxing"),
-                            ("act_yoga", "Yoga"), ("act_pole", "Pole Dance"),
-                            ("act_taekwondo", "Taekwondo"), ("act_funcional", "Entrenamiento funcional"),
-                            ("act_otra", "Otra actividad"),
-                        ], "Actividades")
+                    if seleccion_id in {"act_otra", "act_otra_actividad"}:
+                        ESTADOS_CONVERSACION[sender] = "seleccion_actividad"
+                        enviar_lista_actividades(sender)
                         continue
 
                     if seleccion_id == "act_menu":
@@ -1017,19 +1109,12 @@ def receive_message():
                     }
                     if seleccion_id in horarios_dias or seleccion_id == "hor_todos":
                         actividad = ACTIVIDAD_SELECCIONADA.get(sender, "")
-                        actividad_norm = normalizar_texto(actividad)
-
-                        # Usar solo horarios que ya están cargados; no inventar horarios oficiales.
-                        if actividad_norm == "box":
-                            matches = [r for r in CLASS_SCHEDULE if "box" in normalizar_texto(r[3]) and "kickboxing" not in normalizar_texto(r[3])]
-                        elif actividad_norm == "kickboxing":
-                            matches = [r for r in CLASS_SCHEDULE if "kickboxing" in normalizar_texto(r[3])]
-                        elif actividad_norm == "pole dance":
-                            matches = [r for r in CLASS_SCHEDULE if "pole dance" in normalizar_texto(r[3])]
-                        elif actividad_norm == "taekwondo":
-                            matches = [r for r in CLASS_SCHEDULE if "taekwondo" in normalizar_texto(r[3])]
+                        if actividad == "Gym":
+                            matches = []
+                        elif actividad == "Cross Training":
+                            matches = []
                         else:
-                            matches = []  # No hay horarios oficiales cargados para Yoga o funcional.
+                            matches = [r for r in CLASS_SCHEDULE if _coincide_actividad(r[3], actividad)]
 
                         if seleccion_id in horarios_dias:
                             dia = horarios_dias[seleccion_id]
@@ -1037,13 +1122,13 @@ def receive_message():
 
                         if matches:
                             if seleccion_id == "hor_todos":
-                                lines = [f"📅 *Todos los horarios de {actividad} — referencia DEMO*"]
+                                lines = [f"📅 *Todos los horarios de {actividad}*"]
                             else:
                                 dia_label = DAY_LABELS.get(horarios_dias[seleccion_id], horarios_dias[seleccion_id].title())
-                                lines = [f"📅 *Horarios de {actividad} — {dia_label} (DEMO)*"]
+                                lines = [f"📅 *Horarios de {actividad} — {dia_label}*"]
                             for d, start, end, name in sorted(matches, key=lambda r: (DAY_ORDER.get(r[0], 99), r[1])):
                                 lines.append(f"• {DAY_LABELS.get(d, d.title())}: {start}–{end} ({name})")
-                            lines.append("\n⚠️ Horarios de referencia; confirma el horario vigente en recepción.")
+                            lines.append("\n⚠️ Los horarios pueden cambiar; confirma el vigente en recepción.")
                             send_whatsapp_message(sender, "\n".join(lines))
                         else:
                             if seleccion_id in horarios_dias:
@@ -1051,11 +1136,16 @@ def receive_message():
                                 detalle = f" para {dia_label}"
                             else:
                                 detalle = ""
-                            send_whatsapp_message(
-                                sender,
-                                f"Aún no tengo horarios cargados de {actividad}{detalle} en esta demo. "
-                                "Para no darte información incorrecta, confirma el horario vigente en recepción."
-                            )
+                            if actividad == "Gym":
+                                mensaje_horario = f"🕕 *Horario del gym:* {GYM_HOURS}."
+                            elif actividad == "Cross Training":
+                                mensaje_horario = "🏋️ *Cross Training:* próximamente."
+                            else:
+                                mensaje_horario = (
+                                    f"No tengo clases de {actividad}{detalle} en el horario del gym. "
+                                    "Confirma el horario vigente en recepción."
+                                )
+                            send_whatsapp_message(sender, mensaje_horario)
 
                         enviar_lista(sender, "¿Qué quieres hacer ahora?", "Continuar", [
                             ("act_horarios", "Consultar otro día"),
@@ -1066,18 +1156,11 @@ def receive_message():
 
                     if seleccion_id == "act_promocion":
                         actividad = ACTIVIDAD_SELECCIONADA.get(sender, "")
-                        activity_image = {
-                            "Box": "demo_actividad_box.jpg",
-                            "Kickboxing": "demo_actividad_kickboxing.jpg",
-                            "Yoga": "demo_actividad_yoga.jpg",
-                            "Pole Dance": "demo_actividad_pole.jpg",
-                            "Taekwondo": "demo_actividad_taekwondo.jpg",
-                            "Entrenamiento funcional": "demo_actividad_funcional.jpg",
-                        }.get(actividad)
+                        activity_image = ACTIVIDAD_POR_NOMBRE.get(actividad, {}).get("imagen")
                         if activity_image and (ASSETS_DIR / activity_image).is_file():
-                            enviar_imagen(sender, activity_image, f"IMAGEN ILUSTRATIVA DE DEMO — {actividad}. No publicar como promoción oficial; precios y horarios son ficticios.")
+                            enviar_imagen(sender, activity_image, f"💚 *{actividad}*\n💰 {texto_precio_actividad(actividad)}")
                         else:
-                            send_whatsapp_message(sender, f"Todavía no hay una imagen promocional asociada a {actividad}. Cuando recepción comparta la oficial, la agregaremos aquí.")
+                            send_whatsapp_message(sender, f"💚 *{actividad}*\n💰 {texto_precio_actividad(actividad)}")
                         enviar_lista(sender, "¿Qué quieres hacer ahora?", "Opciones", [
                             ("act_horarios", "Ver horarios"),
                             ("act_otra_actividad", "Elegir otra actividad"),
@@ -1085,16 +1168,15 @@ def receive_message():
                         ], "Continuar")
                         continue
 
-                    # El "3" escrito solo abre promos desde el menú principal
-                    # (inicio/menu); en seguimiento 3 = precios y en promociones
-                    # 3 = ver la 3a promo. Las palabras sí abren promos siempre.
-                    _promo_por_numero = texto_norm == "3" and ESTADOS_CONVERSACION.get(sender) in {"inicio", "menu"}
+                    # El "2" escrito solo abre promos desde el menú principal
+                    # (inicio/menu); en seguimiento 2 = actividad y en
+                    # promociones 2 = ver la 2a promo.
+                    _promo_por_numero = texto_norm == "2" and ESTADOS_CONVERSACION.get(sender) in {"inicio", "menu"}
                     _promo_por_palabra = texto_norm in {"promociones", "ver promociones", "promo", "promos", "ofertas"} and ESTADOS_CONVERSACION.get(sender) in {"inicio", "menu", "seguimiento", "promociones"}
                     if seleccion_id == "menu_promos" or _promo_por_numero or _promo_por_palabra:
                         ESTADOS_CONVERSACION[sender] = "promociones"
                         send_whatsapp_message(sender, "🎉 *Promociones de MARQ'S GYM & SPORTS*\nTe enviaré la imagen de la promoción que elijas. Confirma vigencia y requisitos en recepción.")
                         enviar_lista(sender, "Selecciona la promoción que quieres ver.", "Ver opciones", [
-                            ("promo_membresias", "Planes de membresía"),
                             ("promo_estudiantes", "Promoción estudiantes"),
                             ("promo_renueva", "Renueva y comparte"),
                             ("promo_yoga", "Promoción de yoga"),
@@ -1117,12 +1199,6 @@ def receive_message():
 
                     if seleccion_id == "menu_info":
                         enviar_menu_info(sender)
-                        continue
-
-                    if seleccion_id == "menu_membresias" or seleccion_id == "info_precios":
-                        ESTADOS_CONVERSACION[sender] = "seguimiento"
-                        send_whatsapp_message(sender, "💚 Para darte información confiable, los precios y condiciones de inscripción deben confirmarse con recepción.")
-                        enviar_lista_seguimiento(sender)
                         continue
 
                     if seleccion_id == "menu_ubicacion" or seleccion_id == "info_ubicacion":
@@ -1149,15 +1225,14 @@ def receive_message():
                         continue
 
                     # Procesar la selección de promoción: las respuestas se mantienen como IDs.
-                    if seleccion_id in {"promo_membresias", "promo_estudiantes", "promo_renueva", "promo_yoga", "promo_todas"}:
+                    if seleccion_id in {"promo_estudiantes", "promo_renueva", "promo_yoga", "promo_todas"}:
                         promo_files = {
-                            "promo_membresias": "promo_membresias.jpg",
                             "promo_estudiantes": "promo_estudiantes.jpg",
                             "promo_renueva": "promo_renueva_comparte.jpg",
                             "promo_yoga": "promo_yoga.jpg",
                         }
                         if seleccion_id == "promo_todas":
-                            for nombre in ("promo_membresias.jpg", "promo_estudiantes.jpg", "promo_renueva_comparte.jpg", "promo_yoga.jpg"):
+                            for nombre in ("promo_estudiantes.jpg", "promo_renueva_comparte.jpg", "promo_yoga.jpg"):
                                 if not (ASSETS_DIR / nombre).is_file():
                                     log_evento("ERROR DE PROMOCION", f"falta archivo {ASSETS_DIR / nombre}")
                                 else:
@@ -1170,7 +1245,6 @@ def receive_message():
                             else:
                                 enviar_imagen(sender, nombre)
                         enviar_lista(sender, "¿Quieres ver otra promoción o regresar al menú?", "Opciones", [
-                            ("promo_membresias", "Planes de membresía"),
                             ("promo_estudiantes", "Promoción estudiantes"),
                             ("promo_renueva", "Renueva y comparte"),
                             ("promo_yoga", "Promoción de yoga"),
@@ -1200,7 +1274,6 @@ def receive_message():
                         nombre = reply_text.split(":", 1)[1]
                         enviar_imagen(sender, nombre)
                         enviar_lista(sender, "¿Quieres ver otra promoción?", "Opciones", [
-                            ("promo_membresias", "Planes de membresía"),
                             ("promo_estudiantes", "Promoción estudiantes"),
                             ("promo_renueva", "Renueva y comparte"),
                             ("promo_yoga", "Promoción de yoga"),
@@ -1209,10 +1282,9 @@ def receive_message():
                         ], "Promociones")
                         continue
                     if reply_text == "PROMO_TODAS":
-                        for nombre in ("promo_membresias.jpg", "promo_estudiantes.jpg", "promo_renueva_comparte.jpg", "promo_yoga.jpg"):
+                        for nombre in ("promo_estudiantes.jpg", "promo_renueva_comparte.jpg", "promo_yoga.jpg"):
                             enviar_imagen(sender, nombre)
-                        enviar_lista(sender, "Estas son las promociones de referencia. Confirma vigencia y requisitos en recepción.", "Opciones", [
-                            ("promo_membresias", "Planes de membresía"),
+                        enviar_lista(sender, "Confirma vigencia y requisitos en recepción.", "Opciones", [
                             ("promo_estudiantes", "Promoción estudiantes"),
                             ("promo_renueva", "Renueva y comparte"),
                             ("promo_yoga", "Promoción de yoga"),
@@ -1221,12 +1293,18 @@ def receive_message():
                         ], "Promociones")
                         continue
 
-                    # Ubicación por texto ("ubicacion", "4" en frío/seguimiento,
+                    # Ubicación por texto ("ubicacion", "3" en frío/seguimiento,
                     # "donde queda", etc.): pin nativo + lista de seguimiento.
                     if reply_text == "UBICACION_PIN":
                         if not enviar_ubicacion(sender):
                             send_whatsapp_message(sender, f"📍 *{GYM_NAME}*\n{GYM_ADDRESS}\n\nÁbrelo en Google Maps: {GYM_MAPS_URL}")
                         enviar_lista_seguimiento(sender)
+                        continue
+
+                    if reply_text == "ELEGIR_ACTIVIDAD_PRECIO":
+                        ESTADOS_CONVERSACION[sender] = "seleccion_actividad"
+                        send_whatsapp_message(sender, "💰 El precio va directo en cada actividad. Elige la que te interesa:")
+                        enviar_lista_actividades(sender)
                         continue
 
                     # Convertir prompts de texto numerados a listas interactivas.
@@ -1241,17 +1319,8 @@ def receive_message():
                         continue
 
                     if "¿Qué actividad te interesa?" in reply_text:
-                        send_whatsapp_message(sender, "¿Qué actividad te interesa? 🥊")
-                        enviar_lista(sender, "Elige una actividad.", "Elegir actividad", [
-                            ("interes_box", "Box o kickboxing"), ("interes_baile", "Baile y fitness"),
-                            ("interes_pole", "Pole Dance"), ("interes_taekwondo", "Taekwondo"),
-                            ("interes_no_se", "Aún no lo sé")
-                        ], "Actividades")
-                        continue
-
-                    if "¿Quieres consultar algo más?" in reply_text:
-                        send_whatsapp_message(sender, "💚 ¡Con gusto te orientamos! Confirma precios y condiciones de inscripción con recepción.")
-                        enviar_lista_seguimiento(sender)
+                        ESTADOS_CONVERSACION[sender] = "seleccion_actividad"
+                        enviar_lista_actividades(sender)
                         continue
 
                     # Fallback: nunca volver a mostrar números como menú.
@@ -1322,7 +1391,7 @@ PANEL_PASSWORD = os.environ.get("PANEL_PASSWORD", "")
 def _panel_datos():
     """Lee los totales y los últimos mensajes de Supabase. Si no hay base
     o falla, devuelve ceros y listas vacías (el panel sigue cargando)."""
-    actividades = ["Box", "Kickboxing", "Yoga", "Pole Dance", "Taekwondo", "Entrenamiento funcional"]
+    actividades = [info["nombre"] for info in ACTIVIDADES_INFO.values()]
     datos = {"total": 0, "contactos": 0, "hoy": 0, "ultimos": [], "top": [], "por_dia": [],
              "por_actividad": [(a, 0) for a in actividades]}
     conn = None
@@ -1354,19 +1423,21 @@ def _panel_datos():
             )
             datos["por_dia"] = cur.fetchall()
             # Actividades más consultadas: cuenta los mensajes que eligieron
-            # una actividad, ya sea por botón (opcion act_*) o por texto
-            # ("Box", "Kickboxing", ...). Las 6 salen siempre, aunque sea en 0.
+            # una actividad, ya sea por botón (opcion act_*) o por texto.
+            # Todas las del catálogo salen siempre, aunque sea en 0.
+            casos = " ".join(
+                f"WHEN opcion = '{item_id}' THEN '{info['nombre'].replace(chr(39), chr(39)*2)}'"
+                for item_id, info in ACTIVIDADES_INFO.items()
+            )
+            nombres = ", ".join(
+                "'" + info["nombre"].replace("'", "''") + "'"
+                for info in ACTIVIDADES_INFO.values()
+            )
             cur.execute(
                 "SELECT act, COUNT(*) FROM ("
-                " SELECT CASE"
-                " WHEN opcion = 'act_box' THEN 'Box'"
-                " WHEN opcion = 'act_kickboxing' THEN 'Kickboxing'"
-                " WHEN opcion = 'act_yoga' THEN 'Yoga'"
-                " WHEN opcion = 'act_pole' THEN 'Pole Dance'"
-                " WHEN opcion = 'act_taekwondo' THEN 'Taekwondo'"
-                " WHEN opcion = 'act_funcional' THEN 'Entrenamiento funcional'"
-                " WHEN texto IN ('Box', 'Kickboxing', 'Yoga', 'Pole Dance',"
-                " 'Taekwondo', 'Entrenamiento funcional') THEN texto"
+                f" SELECT CASE {casos} "
+                " WHEN texto = 'Kickboxing' THEN 'Kick Boxing' "
+                f" WHEN texto IN ({nombres}) THEN texto "
                 " ELSE NULL END AS act FROM mensajes"
                 ") s WHERE act IS NOT NULL GROUP BY act"
             )
