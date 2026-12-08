@@ -57,6 +57,19 @@ ASSETS_DIR = Path(__file__).resolve().parent / "marqs_assets"
 # Cambia este nombre para elegir qué imagen aparece al abrir el menú principal.
 # El archivo debe estar dentro de la carpeta marqs_assets.
 IMAGEN_MENU = "logo.jpg"  # Cambia aquí la imagen inicial si quieres probar otra
+MENSAJE_BIENVENIDA = """✨ ¡Te ayudamos a cumplir tu propósito este 2026! ✨
+En nuestro gimnasio no solo entrenas, también disfrutas de una experiencia completa:
+• Clases Zumba, Strong, Movility para mejorar tu flexibilidad y reducir el estrés.
+• Entrenamientos funcionales, Box, Kick boxing, Taekwondo para chicos y grandes.
+• Step, Abdomen y Pole dance para quemar calorías de forma divertida.
+• Tenemos programas personalizados con nuestros instructores y rutinas adaptadas a tus objetivos.
+• Contamos con regaderas y lockers.
+💳 Además tenemos promociones especiales:
+¡Entrena sin preocuparte por el pago! Aprovecha nuestras facilidades:
+En pagos trimestral, semestral y anual en tu membresía del gimnasio a 3, 6 y 12 meses sin intereses con tarjetas participantes.
+👉 Es momento de invertir en tu salud y transformar tu energía.
+¡Ven y vive la experiencia fitness completa en MARQ'S GYM
+#GymLife #EntrenaConNosotros #BienestarTotal #MesesSinIntereses #marqsgymsports #ElRosario #Azcapotzalco #ElRosario"""
 MEDIA_IDS = {}  # cache en memoria de IDs de imágenes subidas a Meta
 
 ADMIN_NUMBERS = {
@@ -122,17 +135,17 @@ ACTIVIDADES_INFO = {
     "act_gym": {
         "nombre": "Gym",
         "precio": "Visita: $60.00\nMensualidad: $449.00",
-        "imagen": None,
+        "imagen": "actividad_gym.jpg",
     },
     "act_gym_aerobicas": {
         "nombre": "Gym + Clases Aeróbicas",
         "precio": "12 clases\nClase o visita: $50.00\nMensualidad: $750.00",
-        "imagen": None,
+        "imagen": "actividad_gym_aerobicas.jpg",
     },
     "act_zumba_aerobox": {
         "nombre": "Zumba o Aerobox",
         "precio": "12 clases, 3 por semana\nClase o visita: $50.00\nMensualidad: $450.00",
-        "imagen": None,
+        "imagen": "actividad_zumba_aerobox.jpg",
     },
     "act_box": {
         "nombre": "Box",
@@ -162,12 +175,12 @@ ACTIVIDADES_INFO = {
     "act_pole_kids": {
         "nombre": "Pole Dance Kids",
         "precio": "Precio por confirmar en recepción.",
-        "imagen": None,
+        "imagen": "actividad_pole_kids.jpg",
     },
     "act_cross": {
         "nombre": "Cross Training",
         "precio": "Próximamente.",
-        "imagen": None,
+        "imagen": "actividad_cross.jpg",
     },
     "act_funcional": {
         "nombre": "Entrenamiento funcional",
@@ -1023,7 +1036,7 @@ def receive_message():
                     if texto_norm in {"hola", "holi", "buenas", "buenos dias", "buenas tardes", "buenas noches", "menu", "inicio", "ayuda", "opciones", "0", "menu principal"}:
                         ESTADOS_CONVERSACION[sender] = "menu"
                         if texto_norm not in {"menu", "inicio", "opciones", "0", "menu principal"}:
-                            enviar_imagen(sender, IMAGEN_MENU, "💚 ¡Bienvenido a MARQ'S GYM & SPORTS!")
+                            enviar_imagen(sender, IMAGEN_MENU, MENSAJE_BIENVENIDA)
                         enviar_menu_principal(sender)
                         continue
 
