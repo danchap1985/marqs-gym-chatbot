@@ -741,6 +741,9 @@ def enviar_imagen(to, nombre_archivo, caption=""):
             "Content-Type": "application/json"}, json=payload, timeout=20)
         if resp.status_code == 200:
             log_evento("IMAGEN ENVIADA", f"archivo={nombre_archivo} | para={normalizar_numero(to)}")
+            # Pausa breve para que WhatsApp coloque la imagen antes del
+            # menú siguiente y las opciones queden abajo en todos los flujos.
+            time.sleep(1.5)
             return True
         log_evento("ERROR DE META IMAGEN", f"HTTP {resp.status_code} | {resp.text[:500]}")
         return False
@@ -1014,8 +1017,7 @@ def receive_message():
                         if texto_norm not in {"menu", "inicio", "opciones", "0", "menu principal"}:
                             # Primero la bienvenida y después el menú, para que
                             # las opciones queden abajo y se empiece a elegir.
-                            if enviar_imagen(sender, IMAGEN_MENU, MENSAJE_BIENVENIDA):
-                                time.sleep(1.5)
+                            enviar_imagen(sender, IMAGEN_MENU, MENSAJE_BIENVENIDA)
                         enviar_menu_principal(sender)
                         continue
 
