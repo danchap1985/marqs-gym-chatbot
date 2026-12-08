@@ -1097,8 +1097,12 @@ def receive_message():
                             continue
                         filas_dias = [
                             (f"hor_dia_{dia}", DAY_LABELS[dia]) for dia in dias_actividad
-                        ] + [
-                            ("hor_todos", "Todos los horarios"),
+                        ]
+                        # "Todos los horarios" solo tiene sentido si la
+                        # actividad tiene clase en más de un día.
+                        if len(dias_actividad) > 1:
+                            filas_dias.append(("hor_todos", "Todos los horarios"))
+                        filas_dias += [
                             ("act_otra_actividad", "Otra actividad"),
                             ("act_menu", "Menú principal"),
                         ]
