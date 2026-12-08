@@ -3,6 +3,7 @@ import re
 import logging
 import requests
 import unicodedata
+import time
 from pathlib import Path
 from flask import Flask, request, jsonify
 
@@ -56,8 +57,8 @@ GYM_FACEBOOK = "https://www.facebook.com/marqsgymsports"
 ASSETS_DIR = Path(__file__).resolve().parent / "marqs_assets"
 # Cambia este nombre para elegir qué imagen aparece al abrir el menú principal.
 # El archivo debe estar dentro de la carpeta marqs_assets.
-IMAGEN_MENU = "logo.jpg"  # Cambia aquí la imagen inicial si quieres probar otra
-MENSAJE_BIENVENIDA = """✨ ¡Te ayudamos a cumplir tu propósito este 2026! ✨
+IMAGEN_MENU = "bienvenida_2027.jpg"  # Cambia aquí la imagen inicial si quieres probar otra
+MENSAJE_BIENVENIDA = """✨ ¡Te ayudamos a cumplir tu propósito este 2027! ✨
 En nuestro gimnasio no solo entrenas, también disfrutas de una experiencia completa:
 • Clases Zumba, Strong, Movility para mejorar tu flexibilidad y reducir el estrés.
 • Entrenamientos funcionales, Box, Kick boxing, Taekwondo para chicos y grandes.
@@ -1011,7 +1012,10 @@ def receive_message():
                     if texto_norm in {"hola", "holi", "buenas", "buenos dias", "buenas tardes", "buenas noches", "menu", "inicio", "ayuda", "opciones", "0", "menu principal"}:
                         ESTADOS_CONVERSACION[sender] = "menu"
                         if texto_norm not in {"menu", "inicio", "opciones", "0", "menu principal"}:
-                            enviar_imagen(sender, IMAGEN_MENU, MENSAJE_BIENVENIDA)
+                            # Primero la bienvenida y después el menú, para que
+                            # las opciones queden abajo y se empiece a elegir.
+                            if enviar_imagen(sender, IMAGEN_MENU, MENSAJE_BIENVENIDA):
+                                time.sleep(1.5)
                         enviar_menu_principal(sender)
                         continue
 
