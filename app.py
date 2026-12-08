@@ -864,7 +864,7 @@ def enviar_menu_principal(to):
         ("menu_actividades", "Actividades y precios"),
         ("menu_promos", "Ver promociones"),
         ("menu_ubicacion", "Ubicación"),
-        ("menu_info", "Más información"),
+        ("menu_redes", "Redes sociales"),
     ])
 
 
@@ -902,14 +902,14 @@ def enviar_lista_actividades(to, pagina=1):
         texto = "Más actividades. Elige una para ver su precio y horarios."
     else:
         filas = [
-            ("act_gym", "Gym", "Mensualidad $449"),
-            ("act_gym_aerobicas", "Gym + Clases Aeróbicas", "Mensualidad $750"),
-            ("act_zumba_aerobox", "Zumba o Aerobox", "Mensualidad $450"),
-            ("act_box", "Box", "Mensualidad $650"),
-            ("act_kickboxing", "Kick Boxing", "Mensualidad $600"),
-            ("act_pole", "Pole Dance", "Mensualidad $800"),
-            ("act_taekwondo", "Taekwondo", "Mensualidad $350"),
-            ("act_yoga", "Yoga", "Mensualidad $800"),
+            ("act_gym", "Gym", "Visita $60 · Mensualidad $449"),
+            ("act_gym_aerobicas", "Gym + Clases Aeróbicas", "Clase/visita $50 · Mensualidad $750"),
+            ("act_zumba_aerobox", "Zumba o Aerobox", "Clase/visita $50 · Mensualidad $450"),
+            ("act_box", "Box", "Visita $60 · Semana $220 · Mes $650"),
+            ("act_kickboxing", "Kick Boxing", "Clase/visita $70 · Mensualidad $600"),
+            ("act_pole", "Pole Dance", "Clase/visita $150 · Mensualidad $800"),
+            ("act_taekwondo", "Taekwondo", "Clase/visita $40 · Mensualidad $350"),
+            ("act_yoga", "Yoga", "Clase/visita $120 · Mensualidad $800"),
             ("act_pole_kids", "Pole Dance Kids"),
             ("act_mas", "Más actividades"),
         ]
@@ -974,6 +974,7 @@ def receive_message():
                             "menu_ubicacion": "ubicacion",
                             "menu_elegir": "ayudame a elegir",
                             "menu_info": "mas informacion",
+                            "menu_redes": "redes sociales",
                             "info_precios": "precios",
                             "info_ubicacion": "ubicacion",
                             "info_elegir": "ayudame a elegir",
@@ -1042,8 +1043,6 @@ def receive_message():
                         info = ACTIVIDADES_INFO[seleccion_id]
                         activity_image = info.get("imagen")
                         texto_actividad = f"💚 *{actividad}*\n💰 {info['precio']}"
-                        if actividad == "Gym":
-                            texto_actividad += f"\n🕕 Horario del gym: {GYM_HOURS}."
                         if activity_image and (ASSETS_DIR / activity_image).is_file():
                             enviar_imagen(sender, activity_image, texto_actividad)
                         else:
@@ -1079,21 +1078,44 @@ def receive_message():
 
                     if seleccion_id == "act_horarios":
                         actividad = ACTIVIDAD_SELECCIONADA.get(sender, "")
+                        if actividad in {"Gym", "Cross Training"}:
+                            if actividad == "Gym":
+                                send_whatsapp_message(sender, f"🕕 *Horario del gym:* {GYM_HOURS}.")
+                            else:
+                                send_whatsapp_message(sender, "🏋️ *Cross Training:* próximamente.")
+                            enviar_lista(sender, "¿Qué quieres hacer ahora?", "Continuar", [
+                                ("act_otra_actividad", "Otra actividad"),
+                                ("act_menu", "Menú principal"),
+                            ], "Siguiente paso")
+                            continue
+                        # Solo se ofrecen los días en que esa actividad
+                        # realmente tiene clase en el horario cargado.
+                        dias_actividad = sorted(
+                            {r[0] for r in CLASS_SCHEDULE if _coincide_actividad(r[3], actividad)},
+                            key=lambda d: DAY_ORDER.get(d, 99),
+                        )
+                        if not dias_actividad:
+                            send_whatsapp_message(
+                                sender,
+                                f"No tengo horarios cargados de {actividad}. Confirma el horario vigente en recepción."
+                            )
+                            enviar_lista(sender, "¿Qué quieres hacer ahora?", "Continuar", [
+                                ("act_otra_actividad", "Otra actividad"),
+                                ("act_menu", "Menú principal"),
+                            ], "Siguiente paso")
+                            continue
+                        filas_dias = [
+                            (f"hor_dia_{dia}", DAY_LABELS[dia]) for dia in dias_actividad
+                        ] + [
+                            ("hor_todos", "Todos los horarios"),
+                            ("act_otra_actividad", "Otra actividad"),
+                            ("act_menu", "Menú principal"),
+                        ]
                         enviar_lista(
                             sender,
                             f"¿Qué horarios de {actividad} quieres consultar?",
                             "Elegir horario",
-                            [
-                                ("hor_dia_lunes", "Lunes"),
-                                ("hor_dia_martes", "Martes"),
-                                ("hor_dia_miercoles", "Miércoles"),
-                                ("hor_dia_jueves", "Jueves"),
-                                ("hor_dia_viernes", "Viernes"),
-                                ("hor_dia_sabado", "Sábado"),
-                                ("hor_todos", "Todos los horarios"),
-                                ("act_otra_actividad", "Otra actividad"),
-                                ("act_menu", "Menú principal"),
-                            ],
+                            filas_dias,
                             "Días y horarios"
                         )
                         continue
@@ -1208,7 +1230,7 @@ def receive_message():
                         enviar_lista_seguimiento(sender)
                         continue
 
-                    if seleccion_id in {"info_redes", "follow_redes"}:
+                    if seleccion_id in {"menu_redes", "info_redes", "follow_redes"}:
                         ESTADOS_CONVERSACION[sender] = "seguimiento"
                         send_whatsapp_message(sender, f"💚 ¡Síguenos en nuestras redes! 📲\n\nInstagram: {GYM_INSTAGRAM}\nFacebook: {GYM_FACEBOOK}")
                         enviar_lista_seguimiento(sender)
