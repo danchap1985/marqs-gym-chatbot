@@ -33,7 +33,7 @@ def log_evento(tipo, detalle=""):
 # - Guarda el token nuevo en la variable de entorno WHATSAPP_TOKEN.
 # - No compartas el token en capturas ni mensajes.
 TOKEN = os.environ.get("WHATSAPP_TOKEN", "")
-PHONE_NUMBER_ID = os.environ.get("PHONE_NUMBER_ID", "1396723693530591")
+PHONE_NUMBER_ID = os.environ.get("PHONE_NUMBER_ID", "1569392979582073")
 VERIFY_TOKEN = os.environ.get("VERIFY_TOKEN", "daniel_2026_bot")
 
 GYM_NAME = "MARQ'S GYM & SPORTS"
@@ -67,8 +67,8 @@ En nuestro gimnasio no solo entrenas, también disfrutas de una experiencia comp
 En pagos trimestral, semestral y anual en tu membresía del gimnasio a 3, 6 y 12 meses sin intereses con tarjetas participantes.
 👉 Es momento de invertir en tu salud y transformar tu energía.
 ¡Ven y vive la experiencia fitness completa en MARQ'S GYM
-📲 WhatsApp del bot: +52 56 4869 1745
-https://wa.me/5215648691745"""
+📲 WhatsApp del bot: +52 55 1493 3624
+https://wa.me/5215514933624"""
 MEDIA_IDS = {}  # cache en memoria de IDs de imágenes subidas a Meta
 
 ADMIN_NUMBERS = {
@@ -1524,7 +1524,7 @@ def privacy():
 <h2>Conservación y derechos</h2>
 <p>Los mensajes se conservan solo el tiempo necesario para atender su consulta. Usted puede pedir que dejemos de escribirle escribiendo "baja" o contactando a recepción del gimnasio, y puede solicitar la eliminación de su conversación.</p>
 <h2>Contacto</h2>
-<p>Para cualquier duda sobre esta política, acuda a recepción de MARQ'S GYM &amp; SPORTS, C. Tierra Colorada 29, Tierra Nueva, Azcapotzalco, 02130, Ciudad de México, CDMX, o escriba por WhatsApp al +52 56 4869 1745.</p>
+<p>Para cualquier duda sobre esta política, acuda a recepción de MARQ'S GYM &amp; SPORTS, C. Tierra Colorada 29, Tierra Nueva, Azcapotzalco, 02130, Ciudad de México, CDMX, o escriba por WhatsApp al +52 55 1493 3624.</p>
 </body></html>"""
 
 @app.route("/terms")
@@ -1532,7 +1532,7 @@ def terms():
     return """<html><head><meta charset="utf-8"><title>Condiciones del Servicio - MARQ'S GYM & SPORTS</title></head><body style="font-family:sans-serif;max-width:800px;margin:40px auto;padding:0 20px;line-height:1.6">
 <h1>Condiciones del Servicio - MARQ'S GYM &amp; SPORTS</h1>
 <p>El chatbot de WhatsApp de MARQ'S GYM &amp; SPORTS ofrece información de referencia sobre horarios, actividades, precios y promociones. Los horarios y precios pueden cambiar; confirme vigencia y requisitos en recepción del gimnasio, en C. Tierra Colorada 29, Tierra Nueva, Azcapotzalco, 02130, Ciudad de México, CDMX.</p>
-<p>El servicio se presta tal cual, sin garantía de disponibilidad continua. Para dudas, escriba al +52 56 4869 1745.</p>
+<p>El servicio se presta tal cual, sin garantía de disponibilidad continua. Para dudas, escriba al +52 55 1493 3624.</p>
 </body></html>"""
 
 if __name__ == "__main__":
